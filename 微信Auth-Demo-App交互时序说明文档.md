@@ -1,29 +1,21 @@
-<h1 align=center>微信Auth Demo App交互时序说明文档</center></h1>
-
 ##目录
-<link rel="stylesheet" href="http://yandex.st/highlightjs/6.2/styles/googlecode.min.css">
- 
-<script src="http://code.jquery.com/jquery-1.7.2.min.js"></script>
-<script src="http://yandex.st/highlightjs/6.2/highlight.min.js"></script>
- 
-<script>hljs.initHighlightingOnLoad();</script>
-<script type="text/javascript">
- $(document).ready(function(){
-      $("h2,h3,h4,h5,h6").each(function(i,item){
-        var tag = $(item).get(0).localName;
-        $(item).attr("id","wow"+i);
-        $("#category").append('<a class="new'+tag+'" href="#wow'+i+'">'+$(this).text()+'</a></br>');
-        $(".newh2").css("margin-left",0);
-        $(".newh3").css("margin-left",20);
-        $(".newh4").css("margin-left",40);
-        $(".newh5").css("margin-left",60);
-        $(".newh6").css("margin-left",80);
-      });
- });
-</script>
-<div id="category"></div>
-
-##一、建立登录前安全信道
+*   [一、建立登录前安全信道](#wow1)
+*   [二、换取登录票据](#wow2)
+	*   [利用微信SSO换取登录票据](#wow3)
+	*   [利用App账号密码换取登录票据](#wow4)
+	*   [注册App账号并换取登录票据](#wow5)
+*   [三、使用登录票据登录并建立正式安全信道](#wow6)
+*   [四、获得用户信息](#wow7)
+*   [五、微信登录后绑定App账号](#wow8)
+    *   [绑定已有的App账号](#wow9)
+    *   [注册并绑定新App账号](#wow10)
+*   [六、App登录后绑定微信号](#wow11)
+*   [七、App登录态/SK过期](#wow12)
+*   [八、微信登录的Token过期](#wow13)
+    *   [Access Token过期](#wow14)
+    *   [Refresh Token过期](#wow15)
+    
+<h2 id="wow1">一、建立登录前安全信道</h2>
 <b>当App尚未登录服务器前，App与Server之间会经过一次握手建立登录前安全信道，时序图如下所示：</b>
 
 <!--title 建立登录前安全信道的时序
@@ -52,9 +44,9 @@ note left of AppClient: 5. AppClient用psk作为密钥的\nAES解密保存temp_u
 
 <b>至此AppClient和AppServer之间的登录前安全信道建立完成，之后一直至[使用登录票据登录AppServer](#wow6)之前，AppClient和AppServer都使用psk作为密钥加密报文，并把密文经过Base64Encode之后，并带上temp_uin一并发送出去。</b>
 
-##二、换取登录票据
+<h2 id="wow2">二、换取登录票据</h2>
 
-### 利用微信SSO换取登录票据
+<h3 id="wow3"> 利用微信SSO换取登录票据</h3>
 <b>当用户点击“微信登录”按钮时，会触发利用微信SSO换取登录票据事件，此部分需在[登录前安全信道](#wow1)中进行，时序图如下所示：</b>
 
 <!--title 利用微信SSO换取登录票据
@@ -96,7 +88,7 @@ note left of AppClient: 8. 用psk解密Uin，\nLoginTicket并保存。
 
 8. AppClient收到，解密Uin和LoginTicket并保存到本地。
 
-###> 利用App账号密码换取登录票据
+<h3 id="wow4"> 利用App账号密码换取登录票据</h3>
 <b>当用户点击”普通登录“按钮时，会触发利用App账号密码换取登录票据事件，此部分需在[登录前安全信道](#wow1)中进行，时序图如下所示：</b>
 
 <!--title 利用账号密码换取登录票据
@@ -127,7 +119,7 @@ note left of AppClient: 5. 用psk解密Uin，\nLoginTicket并保存。
 5. AppClient收到，解密Uin和LoginTicket并保存到本地。
 
 
-### 注册App账号并换取登录票据
+<h3 id="wow5"> 注册App账号并换取登录票据</h3>
 <b>当用户点击"现在注册"按钮时，会触发注册App账号并换取登录票据事件，此部分需在[登录前安全信道](#wow1)中进行，时序图如下所示 ：</b>
 
 <!--title 注册App账号并换取登录票据
@@ -157,7 +149,7 @@ note left of AppClient: 5. 用psk解密Uin，\nLoginTicket并保存。
 
 5. AppClient收到后，解密Uin和LoginTicket并保存到本地。
 
-##三、使用登录票据登录并建立正式安全信道
+<h2 id="wow6">三、使用登录票据登录并建立正式安全信道</h2>
 <b>当AppClient获得正式Uin和LoginTicket时，会触发通过登录票据登录AppServer事件，此部分跟安全信道无关，时序图如下所示 ：</b>
 
 <!--title 通过登录票据登录AppServer
@@ -189,7 +181,7 @@ note left of AppClient: 5. 用temp_key解密SK，\nexpireTime并保存。
 
 <b>至此，AppClient和AppServer之间的正式安全信道建立完成，直至expireTime之前，AppClient和AppServer都使用SK作为密钥加密报文，并把密文经过Base64Encode之后，并带上Uin（明文）一并发送出去。 </b>
 
-##四、获得用户信息
+<h2 id="wow7">四、获得用户信息</h2>
 <b>当AppClient获得SK和expireTime时，会触发获得用户信息事件，此部分需在[正式安全信道](#wow6)中进行，时序图如下所示 ：</b>
 
 <!--title 获得用户信息
@@ -224,10 +216,10 @@ note left of AppClient: 6. 解密用户信息\n并保存显示。
 
 6. AppClient收到后，用SK作为密钥解密获得用户信息并保存到内存中和展示在屏幕上。
 
-##五、微信登录后绑定App账号
+<h2 id="wow8">五、微信登录后绑定App账号</h2>
 <b> 用户[微信登录](#wow2)后，在未绑定App账号的情况下点击"绑定App账号"按钮时，会触发微信登录后绑定App账号事件，此部分需在[正式安全信道](#wow6)中进行。分为绑定已有的App账号和注册并绑定新App账号两种情况。</b>
 
-###绑定已有的App账号
+<h3 id="wow9">绑定已有的App账号</h3>
 <b>用户通过输入App账号密码进行绑定，会触发绑定已有的App账号子事件，时序图为：</b>
 
 <!--title 绑定已有的App账号
@@ -257,7 +249,7 @@ note left of AppClient: 5. 用psk解密Uin2，LoginTicket2\n并替换原来的Ui
 
 5. AppClient收到，解密获得Uin2和LoginTicket2并替换Uin1和LoginTicket1。因为Uin已经改变，这时候需要重新[登录AppServer](#wow6)以刷新用户信息。
 
-###注册并绑定新App账号
+<h3 id="wow10">注册并绑定新App账号</h3>
 <b>用户通过注册新的App账号进行绑定，会触发注册并绑定新App账号子事件，时序图为：</b>
 
 <!--title 注册并绑定新App账号
@@ -287,7 +279,7 @@ note left of AppClient: 5. 解密获得Uin和LoginTicket，\n重新获得用户�
 
 5. AppClient收到后，解密Uin和LoginTicket并重新[获取用户信息](#wow7)。
 
-##六、App登录后绑定微信号
+<h2 id="wow11">六、App登录后绑定微信号</h2>
 <b>用户用[账号密码登录](#wow3)后，在未绑定微信号的情况下点击“绑定微信号”按钮，会触发App登录后绑定微信号事件。此部分需在[正式安全信道](#wow6)中进行，时序图为：</b>
 
 <!--title App登录后绑定微信号
@@ -329,7 +321,7 @@ note left of AppClient: 8. 解密获得Uin和LoginTicket，\n重新获得用户�
 
 8. AppClient收到，解密Uin和LoginTicket并重新[获取用户信息](#wow7)。
 
-##七、App登录态/SK过期
+<h2 id="wow12">七、App登录态/SK过期</h2>
 
 <b>当AppServer在[获得用户信息](#wow7)或[微信登录后绑定App账号](#wow8)或[App登录后绑定微信号](#wow11)子事件中发现SK过期时，会触发App登录态/SK过期事件。此部分只需要执行之前的子事件即可，是否为安全通道由具体子事件决定，时序图如下：</b>
 
@@ -369,11 +361,11 @@ AppClient->AppServer: 9. GetUserInfoRequest或\nwxBindAppRequest或\nappBindWXRe
 5. AppClient重新发起GetUserInfoRequest或wxBindAppRequest或appBindWXRequest请求.
 
 
-##八、微信登录的Token过期
+<h2 id="wow13">八、微信登录的Token过期</h2>
 
 <b>当AppServer在[获得用户信息](#wow7)子事件中通过OpenId和AccessToken向WXOpenServer请求微信信息时，发现AccessToken过期，会触发微信登录的Token过期事件。此部分分为AccessToken过期和RefreshToken过期两种情况。以下为分别描述：</b>
 
-###Access Token过期
+<h3 id="wow14">Access Token过期</h3>
 
 <b>若只是AccessToken，AppServer需要用RefreshToken去刷新AccessToken。这部分与安全信道无关，时序图如下：</b>
 
@@ -399,7 +391,7 @@ note left of AppServer: 4. 再次请求微信信息
 
 4. AppServer刷新AccessToken的有效期并再次请求用户的微信信息.
 
-###Refresh Token过期
+<h3 id="wow15">Refresh Token过期</h3>
 
 <b>若AppServer在刷新AccessToken的过程中发现RefreshToken过期，则需要让AppClient重新进行微信授权以获得新的RefreshToken。此部分需在[正式安全信道](#wow6)中进行，时序图为:</b>
 
