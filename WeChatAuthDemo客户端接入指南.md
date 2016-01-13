@@ -82,7 +82,7 @@ cp your/path/to/publickey/rsa_public.key \
 ###增加CGI配置
 按照[ConfigItemsMaker.h](https://github.com/weixin-open/WeChatAuthDemo/blob/master/iOS/wechatauthdemo/Service/ConfigItemsMaker.h)的格式，增加你需要增加的CGI的配置信息，包括请求的路径，加解密算法等，参考示例如下(在[ConfigItemsMaker.h](https://github.com/weixin-open/WeChatAuthDemo/blob/master/iOS/wechatauthdemo/Service/ConfigItemsMaker.h))：
 
-```swift
+```objective-c
 @{
 	@"cgi_name": @"appcgi_replylist", //这个配置的ID
 	@"request_path": @"/wxoauth/demo/index.php?action=replylist", //请求路径
@@ -98,7 +98,7 @@ cp your/path/to/publickey/rsa_public.key \
 ###编写你自己的Engine
 之后只需要继承[BaseNetworkEngine](https://github.com/weixin-open/WeChatAuthDemo/blob/master/iOS/wechatauthdemo/Service/BaseNetworkEngine.m)，然后用```JSONTaskForHost:Para:ConfigKeyPath:WithCompletion:```建立一个网络请求并发起即可，参考示例如下(在[ADNetworkEngine.m](https://github.com/weixin-open/WeChatAuthDemo/blob/master/iOS/wechatauthdemo/Service/ADNetworkEngine.m)中):
 
-```swift
+```objective-c
 - (void)getReplyListForUin:(UInt32)uin
                  OfComment:(NSString *)commentId
             WithCompletion:(GetReplyListCallBack)completion {
