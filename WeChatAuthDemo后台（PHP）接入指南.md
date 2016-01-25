@@ -2,20 +2,20 @@
 
 ##目录
 
-* [1. 概要]()
-* [2. 获取源代码]()
-* [3. 修改config.php文件]()
-	* [3.1 打开config.php文件]()
-	* [3.2 修改AppId和AppSecret]()
-	* [3.3 修改SDK路径]()
-	* [3.4 修改Database路径]()
-	* [3.5 修改RSA密钥路径及文件名]()
-	* [3.6 修改加密登陆票据（token、密码等）的盐（salt）]()
-	* [3.7 修改票据相关时间和第三方业务相关错误码（可选）]()
-* [4. 编写新的功能]()
-	* [4.1 编写新的action]()
-	* [4.2 使用WXAuthControllerDemo类初始化时加载的SDK和Database]()
-	* [4.3 编写新的存储接口]()
+* [1. 概要](#user-content-1-概要)
+* [2. 获取源代码](#user-content-2-获取源代码)
+* [3. 修改config.php文件](#user-content-3-修改configphp文件)
+	* [3.1 打开config.php文件](#user-content-31-打开configphp文件)
+	* [3.2 修改AppId和AppSecret](#user-content-32-修改appid和appsecret)
+	* [3.3 修改SDK路径](#user-content-33-修改sdk路径)
+	* [3.4 修改Database路径](#user-content-34-修改database路径)
+	* [3.5 修改RSA密钥路径及文件名](#user-content-35-修改rsa密钥路径及文件名)
+	* [3.6 修改加密登陆票据（token、密码等）的盐（salt）](#user-content-36-修改加密登陆票据token密码等的盐salt)
+	* [3.7 修改票据相关时间和第三方业务相关错误码（可选）](#user-content-37-修改票据相关时间和第三方业务相关错误码可选)
+* [4. 编写新的功能](#user-content-4-编写新的功能)
+	* [4.1 编写新的action](#user-content-41-编写新的action)
+	* [4.2 使用WXAuthControllerDemo类初始化时加载的SDK和Database](#user-content-42-使用wxauthcontrollerdemo类初始化时加载的sdk和database)
+	* [4.3 编写新的存储接口](#user-content-43-编写新的存储接口)
 
 ##1. 概要
 
