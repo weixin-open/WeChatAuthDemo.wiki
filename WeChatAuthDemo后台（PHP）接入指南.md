@@ -80,7 +80,6 @@ vim config.php
 * 在终端上输入以下命令来创建数据文件存储目录：
 
 ```bash
-cd WeChatAuthDemo/php/demo
 mkdir YourDatabaseDir
 ```
 
@@ -100,7 +99,7 @@ chmod 744 YourDatabaseDir
 
 ![步骤图：修改RSA密钥路径及文件名](https://raw.githubusercontent.com/weixin-open/WeChatAuthDemo/master/doc/image/config_step4.jpg)
 
-* 生成了私钥文件`rsa_private.key`和公钥文件`rsa_public.key`后将文件移动到开发者自定义的密钥目录（这里暂时使用`YourRSADir`来代替）；
+* 生成了私钥文件`rsa_private.key`和公钥文件`rsa_public.key`后将文件移动到开发者自定义的密钥目录（这里暂时使用`YourRSADir`来代替），目录的生成过程可参照[3.4 修改Database路径](#user-content-34-修改database路径)的终端代码；
 * 开发者可以重命名私钥文件`rsa_private.key`，这里暂时使用`YourRSAPrivate.key`来代替；
 * 修改第20行`define('WX_AUTH_RSA_PRIVATE_KEY', __DIR__ . '/_key/rsa_private.key');`的`'/_key/rsa_private.key'`修改为`'/YourRSADir/YourRSAPrivate.key'`。
 
