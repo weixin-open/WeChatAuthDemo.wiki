@@ -2,22 +2,21 @@
 
 ##目录
 
-* [概要]()
-* [获取源代码]()
-* [修改config.php文件]()
-	* [打开config.php文件]()
-	* [修改AppId和AppSecret]()
-	* [修改SDK路径]()
-	* [修改Database路径]()
-	* [修改RSA密钥路径及文件名]()
-	* [修改加密登陆票据（token、密码等）的盐（salt）]()
-	* [修改票据相关时间和第三方业务相关错误码（可选）]()
-* [编写新的功能]()
+* [1. 概要]()
+* [2. 获取源代码]()
+* [3. 修改config.php文件]()
+	* [3.1 打开config.php文件]()
+	* [3.2 修改AppId和AppSecret]()
+	* [3.3修改SDK路径]()
+	* [3.4修改Database路径]()
+	* [3.5修改RSA密钥路径及文件名]()
+	* [3.6修改加密登陆票据（token、密码等）的盐（salt）]()
+	* [3.7修改票据相关时间和第三方业务相关错误码（可选）]()
 
-##概要
+##1. 概要
 WeChatAuthDemo除了具有演示客户端，服务器如何安全的接入微信服务的作用，还提供了一套[安全的通信方式](https://github.com/weixin-open/WeChatAuthDemo/wiki/微信Auth-Demo-App交互时序说明文档)供开发者使用以快速搭建自己的App。本文为PHP端接入指南，客户端接入指南详见[WeChatAuthDemo客户端接入指南](https://github.com/weixin-open/WeChatAuthDemo/wiki/WeChatAuthDemo客户端接入指南)。
 
-##获取源代码
+##2. 获取源代码
 安装git后在终端上输入以下命令：
 
 ```bash
@@ -25,7 +24,7 @@ cd your/favourite/folder
 git clone https://github.com/weixin-open/WeChatAuthDemo.git
 ```
 
-##修改config.php文件
+##3. 修改config.php文件
 
 config.php是该服务端的配置文件，在这里，你可以配置如下信息：
 
@@ -39,7 +38,7 @@ config.php是该服务端的配置文件，在这里，你可以配置如下信�
 
 具体的配置步骤如下：
 
-###打开config.php文件
+###3.1 打开config.php文件
 
 在终端上输入以下命令来打开config.php文件：
 
@@ -48,7 +47,7 @@ cd WeChatAuthDemo/php/demo
 vim config.php
 ```
 
-###修改AppID和AppSecret
+###3.2 修改AppID和AppSecret
 
 ![步骤图：修改AppId和AppSecret](https://raw.githubusercontent.com/weixin-open/WeChatAuthDemo/master/doc/image/config_step1.jpg)
 
@@ -59,13 +58,13 @@ vim config.php
 
 **注意：**应用的`AppID`和`AppSecret`都可以在open.weixin.qq.com中找到，应与app客户端保持一致。
 
-###修改SDK路径
+###3.3 修改SDK路径
 
 ![步骤图：修改SDK路径](https://raw.githubusercontent.com/weixin-open/WeChatAuthDemo/master/doc/image/config_step2.jpg)
 
 把demo clone下来后可直接使用默认的SDK路径，如需要改变SDK路径，可将第13行`define('WX_AUTH_SDK_PATH', __DIR__ . '/../sdk/');`的`'/../sdk/'`修改为新的SDK路径。
 
-###修改Database路径
+###3.4 修改Database路径
 
 ![步骤图：修改Database路径](https://raw.githubusercontent.com/weixin-open/WeChatAuthDemo/master/doc/image/config_step3.jpg)
 
@@ -89,7 +88,7 @@ chmod 744 YourDatabaseDir
 
 **注意，为避免数据泄漏，请务必修改默认路径！**
 
-###修改RSA密钥路径及文件名
+###3.5 修改RSA密钥路径及文件名
 
 **注意，我们这里强烈建议使用2048位以上的钥匙对，具体生成密钥指南详见**[WeChatAuthDemo生成密钥与自签名证书指南](https://github.com/weixin-open/WeChatAuthDemo/wiki/WeChatAuthDemo生成密钥与自签名证书指南)
 
@@ -99,7 +98,7 @@ chmod 744 YourDatabaseDir
 * 开发者可以重命名私钥文件`rsa_private.key`，这里暂时使用`YourRSAPrivate.key`来代替；
 * 然后修改`config.php`文件中第20行`define('WX_AUTH_RSA_PRIVATE_KEY', __DIR__ . '/_key/rsa_private.key');`的`'/_key/rsa_private.key'`修改为`'/YourRSADir/YourRSAPrivate.key'`。
 
-###修改加密登陆票据（token、密码等）的盐（salt）
+###3.6 修改加密登陆票据（token、密码等）的盐（salt）
 
 ![步骤图：修改加密登陆票据（token、密码等）的盐（salt）](https://raw.githubusercontent.com/weixin-open/WeChatAuthDemo/master/doc/image/config_step5.jpg)
 
@@ -107,7 +106,7 @@ chmod 744 YourDatabaseDir
 
 可通过修改第24行`define('WX_AUTH_SALT', 'WxAuthDemo');`的`'WxAuthDemo'`修改为开发者自定义的盐。
 
-###修改票据相关时间和第三方业务相关错误码（可选）
+###3.7 修改票据相关时间和第三方业务相关错误码（可选）
 
 ![步骤图：修改票据相关时间和第三方业务相关错误码（可选）](https://raw.githubusercontent.com/weixin-open/WeChatAuthDemo/master/doc/image/config_step6.jpg)
 
